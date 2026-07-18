@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistique Descriptive -- QCM interactif</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+<style>
+  :root{
+    --bg:#0f1720; --card:#17222e; --border:#2a3a4a; --text:#e6edf3; --muted:#93a4b3;
+    --accent:#4da3ff; --yellow:#f4c93a; --green:#2ecc71; --red:#e74c3c; --blue:#4da3ff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#0b1219,#0f1720 400px); color:var(--text); line-height:1.55;
+  }
+  header{max-width:880px;margin:0 auto;padding:40px 20px 10px;}
+  h1{font-size:1.6rem;margin:0 0 6px;}
+  .sub{color:var(--accent);font-weight:600;margin-bottom:18px;}
+  .instructions{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:.95rem;color:var(--muted);}
+  .instructions b{color:var(--text);}
+  .controls{position:sticky;top:0;background:rgba(15,23,32,.95);backdrop-filter:blur(6px);
+    padding:12px 20px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;z-index:10;max-width:880px;margin:0 auto;}
+  button{
+    background:var(--accent);color:#08131f;border:none;padding:10px 20px;border-radius:8px;
+    font-weight:700;cursor:pointer;font-size:.95rem;
+  }
+  button.reset{background:#3a4a5a;color:var(--text);}
+  .score{font-weight:700;font-size:1.05rem;}
+  main{max-width:880px;margin:0 auto;padding:10px 20px 60px;}
+  section.chap{margin-top:34px;}
+  section.chap h2{font-size:1.15rem;border-bottom:2px solid var(--accent);padding-bottom:8px;color:var(--accent);}
+  .question{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .qtitle{font-weight:600;margin-bottom:12px;}
+  .qnum{color:var(--muted);font-weight:500;margin-right:6px;}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;}
+  .opt:hover{background:rgba(255,255,255,.03);}
+  .box{
+    flex:0 0 18px;width:18px;height:18px;border:2px solid var(--muted);border-radius:4px;margin-top:2px;
+  }
+  .opt.selected .box{background:var(--yellow);border-color:var(--yellow);}
+  .opt.correct .box{background:var(--green)!important;border-color:var(--green)!important;}
+  .opt.incorrect .box{background:var(--red)!important;border-color:var(--red)!important;}
+  .opt.reveal .box{background:var(--blue)!important;border-color:var(--blue)!important;}
+  footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Statistique Descriptive — Examen de simulation</h1>
+  <div class="sub">QCM interactif — basé sur les notes de cours (Dr. Sidi Mohamed Maouloud)</div>
+  <div class="instructions">
+    <b>Consignes :</b> ce questionnaire couvre l'intégralité du cours fourni : définitions de base,
+    représentations graphiques, tendance centrale, dispersion, forme et concentration, et indices
+    statistiques (Laspeyres, Paasche, Fisher). Cliquez sur le carré à gauche de la réponse choisie
+    (il devient <b>jaune</b>). Cliquez sur <b>Valider</b> pour afficher la note : les bonnes réponses
+    cochées apparaissent en <b style="color:#2ecc71">vert</b>, les réponses fausses en
+    <b style="color:#e74c3c">rouge</b>, et la bonne réponse attendue (si non cochée) apparaît en
+    <b style="color:#4da3ff">bleu</b>. <b>Réinitialiser</b> efface tous les choix.
+  </div>
+</header>
+
+<div class="controls">
+  <button id="validateBtn">Valider</button>
+  <button id="resetBtn" class="reset">Réinitialiser</button>
+  <div class="score" id="scoreDisplay">Note : 0 / 0 réponses</div>
+</div>
+
+<main id="quizContainer"></main>
+
+<footer>Examen de simulation interactif — Statistique Descriptive.</footer>
+
+<script>
+const DATA = [
+{
+  title: "A. Notions de base (Chapitre 0)",
+  questions: [
+    {q:"La population, en statistique, désigne :", opts:["un sous-ensemble obtenu par sondage","la collection complète des individus à étudier","uniquement les valeurs extrêmes observées","le tableau des fréquences cumulées"], correct:1},
+    {q:"Un échantillon est :", opts:["l'ensemble complet de la population","un sous-ensemble d'individus obtenu à partir de la population par des méthodes de sondage","une variable qualitative dichotomique","le nombre de modalités d'une variable"], correct:1},
+    {q:"Un paramètre est une mesure numérique qui décrit une caractéristique :", opts:["de l'échantillon uniquement","de la population","d'une seule observation","d'une seule modalité"], correct:1},
+    {q:"Une statistique (au sens technique) est une mesure numérique décrivant une caractéristique :", opts:["de la population","de l'échantillon","du tableau des données brutes","de la variable qualitative"], correct:1},
+    {q:"Une variable qualitative ordinale se caractérise par :", opts:["des valeurs numériques continues","des modalités non numériques sans aucun ordre possible","des modalités non numériques possédant un ordre naturel","obligatoirement deux modalités seulement"], correct:2},
+    {q:"Une variable qualitative dichotomique est une variable qui :", opts:["prend une infinité de valeurs continues","ne prend que deux modalités (ex. genre : Homme, Femme)","est toujours ordinale","ne peut jamais être nominale"], correct:1},
+    {q:"Le nombre d'ampoules électriques utilisées dans un logement est un exemple de variable :", opts:["qualitative nominale","quantitative continue","quantitative discrète","qualitative ordinale"], correct:2},
+    {q:"La taille de personnes mesurée en cm est un exemple de variable :", opts:["quantitative discrète","quantitative continue","qualitative nominale","qualitative ordinale ordinale"], correct:1},
+    {q:"Dans un tableau des données à n individus et p variables, x_{i,j} représente :", opts:["l'effectif cumulé de la i-ème modalité","la valeur de la j-ème variable mesurée sur le i-ème individu","la fréquence de la j-ème modalité","la moyenne de la j-ème variable"], correct:1},
+    {q:"La statistique descriptive a pour but de :", opts:["remplacer entièrement l'échantillon par la population","condenser un grand nombre d'observations tout en gardant l'allure générale du phénomène étudié","éliminer toute perte d'information lors du résumé des données","transformer systématiquement les variables qualitatives en variables continues"], correct:1},
+    {q:"Dans l'exemple de l'enquête EPCV, la variable « niveau d'éducation du chef de ménage » est de nature :", opts:["quantitative discrète","qualitative nominale","qualitative ordinale","quantitative continue"], correct:2},
+    {q:"Dans le même exemple, la variable « milieu » (urbain/rural) est :", opts:["quantitative continue","qualitative nominale dichotomique","qualitative ordinale","quantitative discrète"], correct:1}
+  ]
+},
+{
+  title: "B. Représentations graphiques (Chapitre 1.A)",
+  questions: [
+    {q:"La description d'une population selon une variable qualitative est résumée dans :", opts:["un histogramme","un diagramme circulaire (camembert) ou un tableau de pourcentages","une courbe cumulative","une boîte à moustache"], correct:1},
+    {q:"La fréquence f_k d'une modalité est définie par :", opts:["\\(f_k = n_k \\times n\\)","\\(f_k = \\dfrac{n_k}{n}\\)","\\(f_k = n - n_k\\)","\\(f_k = \\dfrac{n}{n_k}\\)"], correct:1},
+    {q:"Dans un diagramme en secteurs, l'angle α_k du secteur associé à une modalité est donné par :", opts:["\\(\\alpha_k = 100 \\times f_k\\)","\\(\\alpha_k = 360 \\times f_k\\)","\\(\\alpha_k = n_k / 360\\)","\\(\\alpha_k = f_k^2\\)"], correct:1},
+    {q:"Pour une variable discrète, la représentation graphique usuelle est :", opts:["le diagramme en secteurs","le diagramme en bâtons","la courbe de concentration","le polygone des fréquences uniquement"], correct:1},
+    {q:"L'effectif cumulé N_i d'une variable discrète est :", opts:["\\(N_i = n_i / n\\)","\\(N_i = \\sum_{j=1}^{i} n_j\\)","\\(N_i = \\sum_{j=i}^{k} n_j\\)","\\(N_i = n - n_i\\)"], correct:1},
+    {q:"L'effectif cumulé à droite N_i* représente :", opts:["la somme des effectifs des modalités inférieures à i","la somme des effectifs des modalités à partir de i jusqu'à k","le complément de la fréquence cumulée F_i","toujours la moitié de n"], correct:1},
+    {q:"Pour une variable continue, une classe [l_k⁻ ; l_k⁺[ est fermée à gauche et ouverte à droite ; son amplitude a_k vaut :", opts:["\\(a_k = l_k^- + l_k^+\\)","\\(a_k = l_k^+ - l_k^-\\)","\\(a_k = (l_k^- + l_k^+)/2\\)","\\(a_k = l_k^- \\times l_k^+\\)"], correct:1},
+    {q:"Dans un histogramme dont les classes sont d'amplitudes inégales, la hauteur h_k du rectangle de la k-ème classe est :", opts:["toujours égale à n_k","\\(h_k = f_k \\times a_k\\)","\\(h_k = f_k / a_k\\), pour que la surface reste proportionnelle à f_k","toujours égale à 1"], correct:2},
+    {q:"Le nombre de classes recommandé lors du regroupement d'une variable continue est généralement :", opts:["entre 4 et 10","supérieur à 50","toujours égal à 2","exactement égal à n"], correct:0}
+  ]
+},
+{
+  title: "C. Tendance centrale (Chapitre 1.B.1)",
+  questions: [
+    {q:"La moyenne arithmétique d'une série de données brutes est :", opts:["\\(\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i\\)","\\(\\bar{x} = \\prod_{i=1}^{n} x_i\\)","\\(\\bar{x} = \\dfrac{n}{\\sum 1/x_i}\\)","\\(\\bar{x} = \\max(x_i)\\)"], correct:0},
+    {q:"La moyenne arithmétique est :", opts:["insensible aux points aberrants","sensible aux points aberrants","toujours égale au mode","toujours égale à la médiane"], correct:1},
+    {q:"Si \\(Y = aX + b\\), alors la moyenne de Y vérifie :", opts:["\\(\\bar{y} = a\\bar{x}\\) uniquement","\\(\\bar{y} = a\\bar{x} + b\\)","\\(\\bar{y} = \\bar{x} + b\\) uniquement","\\(\\bar{y} = b\\)"], correct:1},
+    {q:"En regroupant p séries de tailles n1,...,np et de moyennes respectives x̄1,...,x̄p, la moyenne globale est :", opts:["la moyenne simple des x̄_i, sans pondération","\\(\\bar{x} = \\dfrac{n_1\\bar{x}_1+\\dots+n_p\\bar{x}_p}{n_1+\\dots+n_p}\\)","toujours égale au plus grand x̄_i","la médiane des x̄_i"], correct:1},
+    {q:"La série centrée d'une variable est obtenue en retranchant à chaque valeur sa moyenne (\\(x_i-\\bar{x}\\)) ; sa moyenne vaut alors :", opts:["1","0","\\(\\bar{x}\\)","la variance"], correct:1},
+    {q:"La moyenne géométrique g d'une série de données brutes s'écrit :", opts:["\\(g = \\sqrt[n]{\\prod_{i=1}^{n} x_i}\\)","\\(g = \\dfrac{1}{n}\\sum x_i\\)","\\(g = \\dfrac{n}{\\sum 1/x_i}\\)","\\(g = \\max(x_i) - \\min(x_i)\\)"], correct:0},
+    {q:"La moyenne harmonique h d'une série de données brutes est définie par :", opts:["\\(h = \\dfrac{1}{n}\\sum x_i\\)","\\(h = \\sqrt[n]{\\prod x_i}\\)","\\(h = \\dfrac{n}{\\sum_{i=1}^{n} 1/x_i}\\)","\\(h = n \\times \\sum x_i\\)"], correct:2},
+    {q:"Le mode d'une distribution est :", opts:["la valeur (ou classe) pour laquelle le diagramme en bâtons ou l'histogramme présente son maximum","toujours la valeur centrale de la série ordonnée","toujours égal à la moyenne","le rapport entre l'écart-type et la moyenne"], correct:0},
+    {q:"Pour une série numérique non groupée, la médiane est :", opts:["la moyenne de toutes les observations","l'observation au centre de la série ordonnée (ou la moyenne des deux observations centrales si n est pair)","toujours la première valeur de la série ordonnée","le mode de la distribution"], correct:1},
+    {q:"Pour une série groupée en classes, la médiane est donnée par :", opts:["\\(x_{0.5} = l_k^- + h_k\\dfrac{0.5 - F_{k-1}}{f_k}\\), où [l_k⁻;l_k⁺[ est la classe médiane","\\(x_{0.5} = \\bar{x}\\) systématiquement","\\(x_{0.5} = Q_3 - Q_1\\)","\\(x_{0.5} = l_k^-\\times f_k\\)"], correct:0},
+    {q:"Le quantile d'ordre p ∈ ]0,1[ est la valeur x_p telle que :", opts:["\\(F(x_p) = p\\)","\\(x_p = p \\times n\\)","\\(x_p\\) est toujours égal à la moyenne","\\(f(x_p) = 1-p\\)"], correct:0},
+    {q:"Dans une boîte à moustache, l'écart interquartile est EIQ = Q3 − Q1, et une valeur est considérée comme aberrante si elle est :", opts:["comprise entre Q1 et Q3","inférieure à Q1 − 1,5·EIQ ou supérieure à Q3 + 1,5·EIQ","toujours supérieure à la moyenne","égale au mode"], correct:1}
+  ]
+},
+{
+  title: "D. Dispersion (Chapitre 1.B.2)",
+  questions: [
+    {q:"L'étendue d'une série est définie par :", opts:["\\(x_{max} + x_{min}\\)","\\(x_{max} - x_{min}\\)","\\(Q_3 - Q_1\\)","\\(\\sigma^2\\)"], correct:1},
+    {q:"L'écart interquartile et l'écart interdécile sont respectivement :", opts:["\\(Q_3-Q_1\\) et \\(D_9-D_1\\)","\\(Q_1-Q_3\\) et \\(D_1-D_9\\)","\\(Q_2\\) et \\(D_5\\)","\\(Q_3+Q_1\\) et \\(D_9+D_1\\)"], correct:0},
+    {q:"Pour des données brutes, la variance s'écrit :", opts:["\\(\\sigma^2 = \\dfrac{1}{n}\\sum (x_i-\\bar x)^2 = \\dfrac{1}{n}\\sum x_i^2 - \\bar x^2\\)","\\(\\sigma^2 = \\dfrac{1}{n}\\sum x_i\\)","\\(\\sigma^2 = \\bar x^2\\)","\\(\\sigma^2 = \\max(x_i) - \\bar x\\)"], correct:0},
+    {q:"Pour une population de taille n composée de deux sous-populations de tailles n1 et n2, la variance globale est :", opts:["la simple moyenne de σ1² et σ2²","\\(\\sigma^2 = \\dfrac{1}{n}\\big(n_1\\sigma_1^2+n_2\\sigma_2^2+n_1(\\bar x_1-\\bar x)^2+n_2(\\bar x_2-\\bar x)^2\\big)\\)","toujours égale à σ1² + σ2²","indépendante des moyennes des sous-groupes"], correct:1},
+    {q:"L'écart-type σ est :", opts:["le carré de la variance","la racine carrée de la variance","toujours égal à l'étendue","toujours égal au coefficient de variation"], correct:1},
+    {q:"Si Y = aX + b, l'écart-type de Y vérifie :", opts:["\\(\\sigma_Y = a\\sigma_X + b\\)","\\(\\sigma_Y = |a|\\sigma_X\\)","\\(\\sigma_Y = \\sigma_X\\)","\\(\\sigma_Y = b\\)"], correct:1},
+    {q:"Le coefficient de variation, défini pour des variables positives, est :", opts:["\\(\\sigma/\\bar x\\)","\\(\\bar x /\\sigma\\)","\\(Q_3-Q_1\\)","\\(D_9/D_1\\)"], correct:0},
+    {q:"L'interquartile relatif et l'interdécile relatif sont respectivement :", opts:["\\((Q_3-Q_1)/Q_2\\) et \\((D_9-D_1)/D_5\\)","\\(Q_2/(Q_3-Q_1)\\) et \\(D_5/(D_9-D_1)\\)","\\(Q_1/Q_3\\) et \\(D_1/D_9\\)","\\(\\sigma/\\bar x\\) pour les deux"], correct:0}
+  ]
+},
+{
+  title: "E. Forme et concentration (Chapitre 1.B.3)",
+  questions: [
+    {q:"Le moment simple d'ordre r d'une série de données brutes est :", opts:["\\(\\mu_r = \\dfrac{1}{n}\\sum (x_i-\\bar x)^r\\)","\\(\\mu_r = \\dfrac{1}{n}\\sum x_i\\)","\\(\\mu_r = \\sigma^r\\)","\\(\\mu_r = n^r\\)"], correct:0},
+    {q:"Le coefficient d'asymétrie de Fisher est défini par :", opts:["\\(\\gamma_1 = \\mu_2/\\sigma^2\\)","\\(\\gamma_1 = \\mu_3/\\sigma^3\\)","\\(\\gamma_1 = \\mu_4/\\sigma^4\\)","\\(\\gamma_1 = \\sigma/\\bar x\\)"], correct:1},
+    {q:"Un coefficient d'asymétrie γ1 positif indique une distribution :", opts:["symétrique","unimodale étalée vers la gauche","unimodale étalée vers la droite","impossible à interpréter"], correct:2},
+    {q:"Le coefficient de Yule-Kendall est défini par :", opts:["\\(\\dfrac{Q_3+Q_1-2Q_2}{Q_3-Q_1}\\)","\\(\\dfrac{Q_3-Q_1}{Q_2}\\)","\\(\\dfrac{\\mu_3}{\\sigma^3}\\)","\\(D_9/D_1\\)"], correct:0},
+    {q:"Le coefficient d'aplatissement (kurtosis) est défini par :", opts:["\\(\\gamma_2 = \\mu_3/\\sigma^3\\)","\\(\\gamma_2 = \\mu_4/\\sigma^4 - 3\\)","\\(\\gamma_2 = \\mu_4/\\sigma^4 + 3\\)","\\(\\gamma_2 = \\sigma^4/\\mu_4\\)"], correct:1},
+    {q:"Le coefficient d'aplatissement γ2 vaut approximativement :", opts:["1 pour une loi normale","0 pour une loi normale","-1 pour une loi normale","toujours l'écart-type"], correct:1},
+    {q:"La notion de concentration ne s'applique en principe qu'à des variables :", opts:["qualitatives nominales","continues à valeurs positives, pour lesquelles l'addition des caractères a un sens","discrètes uniquement","dichotomiques"], correct:1},
+    {q:"Dans la courbe de concentration (courbe de Lorenz), les points tracés ont pour coordonnées :", opts:["\\((p_i, q_i)\\) où \\(q_i=F_i\\) (fréquence cumulée) et \\(p_i\\) la part cumulée de X","uniquement les effectifs bruts","les quartiles Q1 et Q3","les moments d'ordre 2 et 3"], correct:0},
+    {q:"L'indice de Gini est égal au double de l'aire de concentration ; il est compris entre :", opts:["-1 et 1","0 (égalité parfaite) et 1 (inégalité parfaite)","1 et 100","0 et la variance"], correct:1},
+    {q:"La formule pratique de l'indice de Gini à partir des fréquences et parts cumulées est :", opts:["\\(I_G = 1 - \\sum f_i(R_i+R_{i-1})\\)","\\(I_G = \\sum f_i\\)","\\(I_G = R_i - R_{i-1}\\)","\\(I_G = \\bar x / \\sigma\\)"], correct:0}
+  ]
+},
+{
+  title: "F. Indices statistiques (Chapitre 2)",
+  questions: [
+    {q:"L'indice élémentaire d'une grandeur x à la date t par rapport à la date de référence 0 est :", opts:["\\(I_{t/0} = x_t - x_0\\)","\\(I_{t/0} = \\dfrac{x_t}{x_0}\\)","\\(I_{t/0} = x_0/x_t\\)","\\(I_{t/0} = x_t \\times x_0\\)"], correct:1},
+    {q:"La propriété de circularité des indices élémentaires s'écrit :", opts:["\\(I_{t/0} = I_{t/t'}\\times I_{t'/0}\\)","\\(I_{t/0} = I_{t/t'} + I_{t'/0}\\)","\\(I_{t/0} = I_{0/t}\\)","\\(I_{t/0} = 1/I_{t/t'}\\)"], correct:0},
+    {q:"La propriété de réversibilité des indices élémentaires s'écrit :", opts:["\\(I_{t/0} = I_{0/t}\\)","\\(I_{t/0} = 1/I_{0/t}\\)","\\(I_{t/0} = -I_{0/t}\\)","\\(I_{t/0}\\times I_{0/t} = 0\\)"], correct:1},
+    {q:"Si une quantité z = x × y, alors la propriété de multiplication des indices donne :", opts:["\\(I_{t/0}(z) = I_{t/0}(x) + I_{t/0}(y)\\)","\\(I_{t/0}(z) = I_{t/0}(x)\\times I_{t/0}(y)\\)","\\(I_{t/0}(z) = I_{t/0}(x) - I_{t/0}(y)\\)","\\(I_{t/0}(z)\\) est indépendant de x et y"], correct:1},
+    {q:"L'indice de Laspeyres des prix, L_{t/0}(p), est une moyenne :", opts:["harmonique pondérée par les coefficients budgétaires à la date t","arithmétique pondérée par les coefficients budgétaires k0^i à la date de base 0","géométrique non pondérée","toujours égale à l'indice de Paasche"], correct:1},
+    {q:"L'indice de Paasche des prix, Π_{t/0}(p), est une moyenne :", opts:["arithmétique pondérée par les coefficients budgétaires à la date 0","harmonique pondérée par les coefficients budgétaires k_t^i à la date courante t","géométrique pondérée par les quantités","identique à celle de Laspeyres par construction"], correct:1},
+    {q:"La relation entre l'indice de valeur et les indices de Laspeyres/Paasche est :", opts:["\\(I_{t/0}(V) = L_{t/0}(p)\\times \\Pi_{t/0}(q) = L_{t/0}(q)\\times \\Pi_{t/0}(p)\\)","\\(I_{t/0}(V) = L_{t/0}(p) + \\Pi_{t/0}(q)\\)","\\(I_{t/0}(V) = L_{t/0}(p) - \\Pi_{t/0}(q)\\)","\\(I_{t/0}(V)\\) est indépendant de L et Π"], correct:0},
+    {q:"L'indice de Fisher des prix est défini par :", opts:["\\(F_{t/0}(p) = L_{t/0}(p) + \\Pi_{t/0}(p)\\)","\\(F_{t/0}(p) = \\sqrt{L_{t/0}(p)\\times \\Pi_{t/0}(p)}\\)","\\(F_{t/0}(p) = L_{t/0}(p) / \\Pi_{t/0}(p)\\)","\\(F_{t/0}(p) = \\max(L_{t/0}(p),\\Pi_{t/0}(p))\\)"], correct:1},
+    {q:"Parmi les trois indices synthétiques (Laspeyres, Paasche, Fisher), celui qui est à la fois réversible et multiplicatif est :", opts:["Laspeyres uniquement","Paasche uniquement","Fisher","aucun des trois"], correct:2},
+    {q:"Dans un contexte inflationniste, on observe généralement que :", opts:["l'indice de Laspeyres tend à surévaluer la hausse des prix, l'indice de Paasche tend à la sous-évaluer","l'indice de Paasche surévalue toujours la hausse","les deux indices donnent systématiquement la même valeur","seul l'indice de Fisher peut être calculé"], correct:0}
+  ]
+}
+];
+
+const container = document.getElementById('quizContainer');
+let qCounter = 0;
+
+DATA.forEach((section, sIdx) => {
+  const sec = document.createElement('section');
+  sec.className = 'chap';
+  const h2 = document.createElement('h2');
+  h2.textContent = section.title;
+  sec.appendChild(h2);
+
+  section.questions.forEach((item, qIdx) => {
+    qCounter++;
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.dataset.correct = item.correct;
+
+    const qTitle = document.createElement('div');
+    qTitle.className = 'qtitle';
+    qTitle.innerHTML = `<span class="qnum">Question ${qCounter}.</span>${item.q}`;
+    qDiv.appendChild(qTitle);
+
+    const letters = ['A','B','C','D'];
+    item.opts.forEach((optText, oIdx) => {
+      const opt = document.createElement('div');
+      opt.className = 'opt';
+      opt.dataset.index = oIdx;
+      opt.innerHTML = `<div class="box"></div><div>${letters[oIdx]}) ${optText}</div>`;
+      opt.addEventListener('click', () => {
+        if (qDiv.classList.contains('validated')) return;
+        qDiv.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+      qDiv.appendChild(opt);
+    });
+
+    sec.appendChild(qDiv);
+  });
+
+  container.appendChild(sec);
+});
+
+if (window.MathJax) {
+  MathJax.typesetPromise && MathJax.typesetPromise();
+}
+
+document.getElementById('validateBtn').addEventListener('click', () => {
+  const questions = document.querySelectorAll('.question');
+  let correctCount = 0;
+  questions.forEach(qDiv => {
+    qDiv.classList.add('validated');
+    const correctIdx = parseInt(qDiv.dataset.correct, 10);
+    const opts = qDiv.querySelectorAll('.opt');
+    let selectedIdx = -1;
+    opts.forEach(o => { if (o.classList.contains('selected')) selectedIdx = parseInt(o.dataset.index,10); });
+    opts.forEach((o, idx) => {
+      o.classList.remove('correct','incorrect','reveal');
+      if (idx === selectedIdx && idx === correctIdx) { o.classList.add('correct'); }
+      else if (idx === selectedIdx && idx !== correctIdx) { o.classList.add('incorrect'); }
+      else if (idx === correctIdx) { o.classList.add('reveal'); }
+    });
+    if (selectedIdx === correctIdx) correctCount++;
+  });
+  document.getElementById('scoreDisplay').textContent = `Note : ${correctCount} / ${questions.length} réponses`;
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('.question').forEach(qDiv => {
+    qDiv.classList.remove('validated');
+    qDiv.querySelectorAll('.opt').forEach(o => o.classList.remove('selected','correct','incorrect','reveal'));
+  });
+  document.getElementById('scoreDisplay').textContent = `Note : 0 / ${document.querySelectorAll('.question').length} réponses`;
+});
+
+document.getElementById('scoreDisplay').textContent = `Note : 0 / ${qCounter} réponses`;
+</script>
+</body>
+</html>
