@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macroéconomie -- QCM interactif (100 questions)</title>
+<style>
+  :root{
+    --bg:#0f1720; --card:#17222e; --border:#2a3a4a; --text:#e6edf3; --muted:#93a4b3;
+    --accent:#4da3ff; --yellow:#f4c93a; --green:#2ecc71; --red:#e74c3c; --blue:#4da3ff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#0b1219,#0f1720 400px); color:var(--text); line-height:1.55;
+  }
+  header{max-width:880px;margin:0 auto;padding:40px 20px 10px;}
+  h1{font-size:1.6rem;margin:0 0 6px;}
+  .sub{color:var(--accent);font-weight:600;margin-bottom:18px;}
+  .instructions{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:.95rem;color:var(--muted);}
+  .instructions b{color:var(--text);}
+  .controls{position:sticky;top:0;background:rgba(15,23,32,.95);backdrop-filter:blur(6px);
+    padding:12px 20px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;z-index:10;max-width:880px;margin:0 auto;flex-wrap:wrap;}
+  button{
+    background:var(--accent);color:#08131f;border:none;padding:10px 20px;border-radius:8px;
+    font-weight:700;cursor:pointer;font-size:.95rem;
+  }
+  button.reset{background:#3a4a5a;color:var(--text);}
+  .score{font-weight:700;font-size:1.05rem;}
+  main{max-width:880px;margin:0 auto;padding:10px 20px 60px;}
+  section.chap{margin-top:34px;}
+  section.chap h2{font-size:1.15rem;border-bottom:2px solid var(--accent);padding-bottom:8px;color:var(--accent);}
+  .question{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0;}
+  .qtitle{font-weight:600;margin-bottom:12px;}
+  .qnum{color:var(--muted);font-weight:500;margin-right:6px;}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;}
+  .opt:hover{background:rgba(255,255,255,.03);}
+  .box{
+    flex:0 0 18px;width:18px;height:18px;border:2px solid var(--muted);border-radius:4px;margin-top:2px;
+  }
+  .opt.selected .box{background:var(--yellow);border-color:var(--yellow);}
+  .opt.correct .box{background:var(--green)!important;border-color:var(--green)!important;}
+  .opt.incorrect .box{background:var(--red)!important;border-color:var(--red)!important;}
+  .opt.reveal .box{background:var(--blue)!important;border-color:var(--blue)!important;}
+  footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Macroéconomie — QCM de simulation (100 questions)</h1>
+  <div class="sub">Basé sur le cours du Pr. Mohammed ABDELLAOUI — S2, Fac. des Sciences Juridiques, Économiques et Sociales</div>
+  <div class="instructions">
+    <b>Consignes :</b> ce questionnaire couvre l'intégralité du cours : notions de base et courants de pensée,
+    les agents économiques, les marchés et opérations macroéconomiques, le circuit économique et la
+    comptabilité nationale, le PIB/PNB et les agrégats, l'inflation et les indices, et le modèle keynésien
+    (multiplicateur, accélérateur, chômage). Cliquez sur le carré à gauche de la réponse choisie (il devient
+    <b>jaune</b>). Cliquez sur <b>Valider</b> pour afficher la note : les bonnes réponses cochées apparaissent
+    en <b style="color:#2ecc71">vert</b>, les réponses fausses en <b style="color:#e74c3c">rouge</b>, et la
+    bonne réponse attendue (si non cochée) apparaît en <b style="color:#4da3ff">bleu</b>.
+    <b>Réinitialiser</b> efface tous les choix.
+  </div>
+</header>
+
+<div class="controls">
+  <button id="validateBtn">Valider</button>
+  <button id="resetBtn" class="reset">Réinitialiser</button>
+  <div class="score" id="scoreDisplay">Note : 0 / 0 réponses</div>
+</div>
+
+<main id="quizContainer"></main>
+
+<footer>Examen de simulation interactif — Macroéconomie (100 questions).</footer>
+
+<script>
+const DATA = [
+{
+  title: "A. Notions de base et courants de pensée",
+  questions: [
+    {q:"Parmi les quatre objectifs majeurs du macro économiste, lequel correspond à l'étude des relations stables entre variables ?", opts:["La comptabilité macroéconomique","Les lois macroéconomiques","La modélisation macroéconomique","La politique économique"], correct:1},
+    {q:"L'objet de la comptabilité macroéconomique est :", opts:["l'analyse des déséquilibres (chômage, inflation)","la détermination des agrégats expliquant le comportement des groupes d'agents","l'étude des moyens de corriger les déséquilibres","l'étude des relations stables dans le temps"], correct:1},
+    {q:"Le terme « macroéconomie » a été utilisé pour la première fois par :", opts:["John Maynard Keynes","l'économiste norvégien R. Frisch en 1933","François Quesnay","Adam Smith"], correct:1},
+    {q:"On situe souvent les origines du circuit économique dans :", opts:["la théorie générale de Keynes (1936)","le Tableau économique de F. Quesnay (physiocrates, 1767)","le multiplicateur de Kahn","les accords de Bretton Woods"], correct:1},
+    {q:"La microéconomie repose sur une hypothèse de base d'optimisation, qui consiste à :", opts:["maximiser la satisfaction sous contrainte budgétaire","maximiser la production nationale","minimiser le taux de chômage","maximiser les recettes fiscales de l'État"], correct:0},
+    {q:"Parmi les trois variables jugées d'une importance particulière en macroéconomie figurent :", opts:["le PIB, le taux d'inflation, le taux de chômage","le PIB, la balance commerciale, la population active","le taux de change, la dette publique, l'IPC","le taux d'intérêt, le PNB, l'épargne"], correct:0},
+    {q:"Le PIB réel mesure :", opts:["la vitesse à laquelle les prix augmentent","le revenu global de tous les agents d'une économie compte tenu du niveau des prix","la part de la population active sans emploi","le nombre de faillites d'entreprises"], correct:1},
+    {q:"L'approche néo classique fait confiance aux mécanismes du marché en s'appuyant sur l'idée que :", opts:["la demande détermine l'offre","toute offre crée sa propre demande (flexibilité des prix)","l'intervention de l'État est nécessaire pour l'équilibre","les prix sont rigides à court terme"], correct:1},
+    {q:"Selon l'approche keynésienne, en cas de rigidité des prix :", opts:["l'équilibre est automatique","c'est la demande qui détermine l'offre, et l'intervention de l'État est nécessaire","l'offre crée toujours sa propre demande","le chômage ne peut être qu'un phénomène volontaire"], correct:1},
+    {q:"Le cours de macroéconomie présenté est structuré en :", opts:["deux chapitres","trois chapitres","quatre chapitres","cinq chapitres"], correct:2}
+  ]
+},
+{
+  title: "B. Les agents économiques (secteurs institutionnels)",
+  questions: [
+    {q:"Un agent économique se définit comme :", opts:["une seule personne physique isolée","un groupe homogène de décideurs réalisant des opérations économiques identiques","un marché particulier","un simple indicateur statistique"], correct:1},
+    {q:"La classification des agents économiques en secteurs institutionnels repose sur deux critères :", opts:["l'âge des décideurs et leur nationalité","la fonction économique principale et la nature/origine des ressources","le lieu de résidence et le revenu","la taille et le chiffre d'affaires"], correct:1},
+    {q:"On distingue combien de catégories d'agents économiques (secteurs institutionnels) ?", opts:["trois","quatre","cinq","six"], correct:2},
+    {q:"La fonction principale des ménages est :", opts:["la production de biens et services","la consommation de biens et services","la redistribution des revenus","le financement de l'économie"], correct:1},
+    {q:"L'origine des ressources principales des ménages provient de :", opts:["la vente de biens et services produits","l'offre de travail","les prélèvements fiscaux","les cotisations et subventions"], correct:1},
+    {q:"L'activité des entreprises non financières est classée en trois secteurs, à savoir :", opts:["primaire, secondaire, tertiaire","public, privé, mixte","national, régional, local","formel, informel, mixte"], correct:0},
+    {q:"L'origine des ressources des entreprises provient principalement de :", opts:["l'offre de travail","les ventes de biens et services produits","les prélèvements fiscaux","les cotisations sociales"], correct:1},
+    {q:"Les administrations regroupent les organisations dont l'activité principale est :", opts:["la production de services non marchands","la vente de biens à l'étranger","le financement de l'économie","l'octroi de crédits aux ménages"], correct:0},
+    {q:"Parmi les administrations, celles dont la fonction est de fournir des services non marchands à leurs adhérents (partis, syndicats, associations) sont dites :", opts:["administrations publiques","administrations privées ou ISBL","institutions financières","reste du monde"], correct:1},
+    {q:"Le revenu des administrations est constitué principalement par :", opts:["la vente de biens et services","les prélèvements fiscaux (impôts, cotisations sociales) et, pour les privées, les cotisations et subventions","les intérêts perçus sur les crédits","les recettes d'exportation"], correct:1},
+    {q:"La fonction principale des institutions financières est :", opts:["le financement de l'économie (collecte de l'épargne et octroi de crédits)","la production de biens durables","la fourniture de services non marchands","la redistribution des revenus"], correct:0},
+    {q:"Les institutions financières regroupent principalement :", opts:["les ménages et les entreprises","les banques et les compagnies d'assurance","les administrations publiques uniquement","le reste du monde"], correct:1},
+    {q:"Le « reste du monde » désigne :", opts:["les ménages résidant à l'étranger uniquement","l'ensemble des acteurs étrangers ayant des relations avec les acteurs nationaux","les institutions financières internationales","les administrations supranationales"], correct:1},
+    {q:"Dans le circuit ménages-entreprises via le marché du travail, en contrepartie du travail fourni, les ménages reçoivent :", opts:["des biens et services de consommation","un salaire (revenu R)","des crédits","des impôts"], correct:1},
+    {q:"Le schéma des relations entre agents économiques inclut typiquement :", opts:["ménages, entreprises, État, banques, marché du travail et marché des produits","uniquement ménages et entreprises","uniquement l'État et les ménages","uniquement le marché des capitaux"], correct:0}
+  ]
+},
+{
+  title: "C. Les marchés et les opérations économiques",
+  questions: [
+    {q:"Un marché est défini comme :", opts:["un lieu réel ou fictif où s'effectuent les échanges entre offreurs et demandeurs","une administration publique","un agrégat de la comptabilité nationale","un type de flux monétaire"], correct:0},
+    {q:"Sur le marché des biens et services, la demande globale est composée de :", opts:["Dg = C uniquement","Dg = C + I + G + X","Dg = C - I - G","Dg = I + G uniquement"], correct:1},
+    {q:"Sur le marché du travail, l'offre de travail émane :", opts:["des entreprises","des ménages","de l'État uniquement","du reste du monde"], correct:1},
+    {q:"Sur le marché du travail, le prix du bien échangé (la force de travail) est :", opts:["le taux d'intérêt","le salaire","le taux de change","le prix du panier IPC"], correct:1},
+    {q:"La comptabilité nationale distingue trois grandes catégories d'opérations macroéconomiques :", opts:["opérations sur biens et services, opérations de répartition, opérations financières","opérations publiques, privées, mixtes","opérations nationales, régionales, internationales","opérations monétaires, réelles, virtuelles"], correct:0},
+    {q:"L'équation des ressources en opérations sur biens et services s'écrit :", opts:["Ressources = Consommation + Investissement","Ressources = Production + Importations","Ressources = Exportations - Importations","Ressources = Épargne + Investissement"], correct:1},
+    {q:"La consommation intermédiaire correspond à :", opts:["l'utilisation définitive d'un bien sans donner lieu à une nouvelle production","la transformation de biens ou services dans le but de produire d'autres biens ou services","l'achat de biens durables","l'épargne des ménages"], correct:1},
+    {q:"La consommation finale totale se décompose en :", opts:["consommation finale des ménages + consommation finale des administrations","consommation intermédiaire + investissement","exportations + importations","épargne + investissement"], correct:0},
+    {q:"En comptabilité nationale, deux types d'investissement sont retenus :", opts:["l'investissement direct et l'investissement de portefeuille","la formation brute de capital fixe (FBCF) et la variation des stocks","l'investissement public et l'investissement privé","l'investissement matériel et l'investissement immatériel uniquement"], correct:1},
+    {q:"La formation brute de capital fixe (FBCF) désigne :", opts:["l'acquisition de biens de production durables (durée de vie > 1 an)","la variation des stocks de matières premières","le solde de la balance commerciale","les prélèvements obligatoires"], correct:0},
+    {q:"L'identité macroéconomique de l'équilibre des opérations sur biens et services s'écrit :", opts:["P + M = CI + CF + FBCF + ΔS + X","P = C + I","M - X = CI","P + X = CF + FBCF"], correct:0},
+    {q:"Si le solde commercial (X - M) est négatif, la balance des paiements est :", opts:["excédentaire","déficitaire","équilibrée","indéterminée"], correct:1},
+    {q:"Les opérations de répartition se divisent en :", opts:["répartition primaire et répartition secondaire (redistribution)","répartition nationale et internationale","répartition publique et privée","répartition monétaire et réelle"], correct:0},
+    {q:"Le loyer, la rente, l'intérêt et le profit constituent des exemples de :", opts:["prestations sociales","revenus du capital ou de la propriété","impôts liés à la production","opérations financières"], correct:1},
+    {q:"Les impôts liés à la production et à l'importation portent notamment sur :", opts:["la TVA et les droits de douane","les salaires et traitements","les dividendes","l'épargne des ménages"], correct:0}
+  ]
+},
+{
+  title: "D. Circuit économique et comptabilité nationale",
+  questions: [
+    {q:"La comptabilité nationale est définie comme :", opts:["la représentation synthétique et simplifiée de l'activité économique d'une nation","un simple recensement démographique","une technique de calcul des impôts","un indicateur boursier"], correct:0},
+    {q:"Le circuit économique est défini comme :", opts:["une liste d'agrégats macroéconomiques","une représentation schématique de l'activité économique sous forme de flux de richesse entre agents","un tableau de bord budgétaire","un indice des prix"], correct:1},
+    {q:"Deux types de flux peuvent être distingués dans le circuit économique :", opts:["flux réel et flux monétaire","flux national et flux international","flux public et flux privé","flux primaire et flux secondaire"], correct:0},
+    {q:"La dualité (ou réciprocité) des flux signifie que :", opts:["chaque flux réel est indépendant du flux monétaire","à chaque mouvement de biens ou services correspond un mouvement de monnaie","les flux réels sont toujours supérieurs aux flux monétaires","seuls les flux monétaires existent en économie fermée"], correct:1},
+    {q:"Un flux unilatéral, comme un don d'un ménage à une association, correspond à :", opts:["un flux monétaire sans contrepartie réelle","un flux réel avec contrepartie monétaire obligatoire","une opération financière obligatoire","un flux impossible en comptabilité nationale"], correct:0},
+    {q:"L'équilibre du circuit économique, dans son ensemble, est caractérisé par l'égalité :", opts:["Emplois = Ressources","Emplois > Ressources","Production = Épargne","Investissement = Impôts"], correct:0},
+    {q:"En termes réels, l'équilibre du circuit économique fermé s'écrit :", opts:["P + M = C + I + G + X","R = C + S","P = C","M = X"], correct:0},
+    {q:"En termes monétaires, l'équilibre s'écrit :", opts:["R = C + S","P + M = C + I + G + X","P = I","S = I0"], correct:0},
+    {q:"L'introduction des administrations dans le circuit économique correspond à :", opts:["la fonction de production uniquement","la redistribution (prélèvements et transferts)","le financement bancaire uniquement","les exportations nettes"], correct:1},
+    {q:"L'introduction des institutions financières dans le circuit correspond à :", opts:["la production de services non marchands","la collecte de l'épargne et le financement de l'économie (crédits)","la fixation des prix du marché du travail","le calcul du PIB"], correct:1}
+  ]
+},
+{
+  title: "E. PIB, PNB et agrégats de la comptabilité nationale",
+  questions: [
+    {q:"Un agrégat, en comptabilité nationale, est :", opts:["une grandeur globale synthétique mesurant le résultat de l'activité économique d'un pays sur une période donnée","un simple ratio individuel","une variable qualitative","un indice boursier"], correct:0},
+    {q:"La valeur ajoutée (VA) se calcule par :", opts:["VA = production – consommations intermédiaires","VA = production + consommations intermédiaires","VA = PIB – PNB","VA = Épargne + Investissement"], correct:0},
+    {q:"Le PIB mesure la richesse créée :", opts:["par les seuls résidents nationaux, où qu'ils se trouvent","sur le territoire national, par tous les agents résidents","uniquement par les entreprises étrangères","uniquement par l'État"], correct:1},
+    {q:"Le PIB prend pour critère :", opts:["la nationalité","le territoire","le revenu par habitant","la monnaie utilisée"], correct:1},
+    {q:"Le PIB est la somme de :", opts:["la production marchande et la production non marchande","les seules exportations","les seuls salaires versés","la seule FBCF"], correct:0},
+    {q:"Parmi les éléments suivants, lequel n'est PAS inclus dans le PIB ?", opts:["la production marchande de l'année en cours","la vente d'une voiture d'occasion","la production non marchande des administrations","les exportations de l'année en cours"], correct:1},
+    {q:"Les biens et services autoconsommés (« à la maison », sans passer par le marché) sont :", opts:["inclus intégralement dans le PIB","exclus du PIB","comptés deux fois dans le PIB","comptés uniquement dans le PNB"], correct:1},
+    {q:"Les biens et services produits et vendus de manière illicite (ex. drogue) sont :", opts:["inclus dans le PIB au prix du marché noir","exclus du calcul du PIB","inclus uniquement dans le PNB","comptabilisés comme investissement"], correct:1},
+    {q:"Le PIB peut être mesuré selon trois approches :", opts:["production, dépense, revenu","nationale, régionale, locale","publique, privée, mixte","monétaire, réelle, nominale"], correct:0},
+    {q:"Selon l'optique production, le PIB est égal à :", opts:["somme des valeurs ajoutées + TVA + droits de douane – subventions aux importations","somme des salaires uniquement","consommation + investissement uniquement","exportations – importations uniquement"], correct:0},
+    {q:"Selon l'optique dépense, le PIB est égal à :", opts:["CF ménages + CF administrations + FBCF + variation des stocks + Exportations – Importations","uniquement la consommation des ménages","uniquement les impôts","uniquement les salaires"], correct:0},
+    {q:"Selon l'optique revenu, le PIB est égal à :", opts:["Rémunérations des salariés + impôts liés à la production/importation + EBE – subventions d'exploitation","uniquement les profits des entreprises","uniquement les salaires nets","Consommation + Épargne"], correct:0},
+    {q:"La formule simplifiée du PIB par les dépenses est généralement écrite :", opts:["PIB = C + I + G + (X – M)","PIB = C – I – G","PIB = S + T","PIB = W + R"], correct:0},
+    {q:"Les achats du gouvernement (G) dans le calcul du PIB :", opts:["incluent les paiements de transfert","excluent les paiements de transfert, car ceux-ci ne résultent pas d'un échange de biens et services","sont toujours égaux aux impôts perçus","sont exclus du PIB"], correct:1},
+    {q:"Le PIB nominal se définit comme :", opts:["la valeur en prix constants de la production","la valeur en prix courants de la production","la valeur ajoutée moins les impôts","le revenu net de l'étranger"], correct:1},
+    {q:"Le PIB réel se définit comme :", opts:["la valeur en prix constants de la production","la valeur en prix courants de la production","le PIB divisé par la population","le PIB majoré de l'inflation"], correct:0},
+    {q:"Le déflateur du PIB (indice implicite des prix du PIB) se calcule par :", opts:["Déflateur = (PIB réel / PIB nominal) × 100","Déflateur = (PIB nominal / PIB réel) × 100","Déflateur = PIB nominal – PIB réel","Déflateur = PIB nominal + PIB réel"], correct:1},
+    {q:"Dans l'exemple du cours (2003 : Prix A=1Dh, Qté A=100 ; Prix B=2Dh, Qté B=50), le PIB nominal de 2003 est :", opts:["150 Dh","200 Dh","250 Dh","100 Dh"], correct:1},
+    {q:"Dans ce même exemple, pour calculer le PIB réel de 2004 (année de base 2003), on utilise :", opts:["les prix de 2004 et les quantités de 2004","les prix de 2003 et les quantités de 2004","les prix de 2003 et les quantités de 2003","les prix de 2004 et les quantités de 2003"], correct:1},
+    {q:"Dans l'exemple du cours, le déflateur de l'année 2005 (PIB nominal = 1200 Dh, PIB réel = 500 Dh) est égal à :", opts:["100","171","240","500"], correct:2},
+    {q:"Le taux de croissance économique (TC) se calcule par :", opts:["TC = (PIB réel_t – PIB réel_t-1) / PIB réel_t-1 × 100","TC = PIB nominal_t / PIB réel_t","TC = PIB réel_t × PIB réel_t-1","TC = (PIB nominal_t – PIB nominal_t-1)"], correct:0},
+    {q:"Le PIB par habitant est une mesure imparfaite de la qualité de vie car :", opts:["le niveau de vie est identique à la qualité de vie et au bonheur des individus","le niveau de vie ≠ la qualité de vie ou le niveau de bonheur des individus","le PIB par habitant ne varie jamais entre pays","le PIB exclut toujours les loisirs et l'environnement du calcul du bien-être, ce qui n'a aucune importance"], correct:1},
+    {q:"Le PNB (produit national brut) se distingue du PIB car il retient le critère de :", opts:["territoire","résidence/nationalité","monnaie","population active"], correct:1},
+    {q:"La relation entre PNB et PIB s'écrit :", opts:["PNB = PIB + revenus de travail/propriété reçus du reste du monde – revenus versés au reste du monde","PNB = PIB – Amortissements","PNB = PIB / population","PNB = PIB × taux de change"], correct:0},
+    {q:"Les principaux ratios utilisés dans l'analyse économique incluent le taux de marge, défini par :", opts:["Taux de marge = (EBE / VAB) × 100","Taux de marge = (FBCF / PIB) × 100","Taux de marge = (Épargne brute / FBCF) × 100","Taux de marge = (Épargne brute / Revenu disponible brut) × 100"], correct:0}
+  ]
+},
+{
+  title: "F. Inflation et indices de prix",
+  questions: [
+    {q:"L'inflation est définie comme :", opts:["une hausse soutenue du niveau moyen des prix des biens et services","une baisse soutenue du niveau des prix","une stagnation des prix sur longue période","une hausse ponctuelle et isolée d'un seul prix"], correct:0},
+    {q:"La déflation représente :", opts:["une hausse soutenue des prix","une baisse soutenue du niveau des prix","une stabilité parfaite des prix","une hausse du taux de chômage"], correct:1},
+    {q:"Le niveau des prix est généralement mesuré par :", opts:["le taux de chômage","un indice des prix, comme l'IPC ou le déflateur du PIB","le PNB","la balance commerciale"], correct:1},
+    {q:"Le taux d'inflation représente :", opts:["le niveau absolu des prix","le taux de variation en pourcentage de l'indice de prix choisi","le rapport entre PIB nominal et PIB réel uniquement","la différence entre PNB et PIB"], correct:1},
+    {q:"Pour calculer l'IPC, il faut d'abord :", opts:["calculer le coût du panier à l'année courante et le diviser par le coût du panier à l'année de base","calculer le PIB nominal de l'année courante","calculer l'écart-type des prix","calculer le taux de change"], correct:0},
+    {q:"Dans l'exercice du cours (panier = 4 unités de A + 2 unités de B ; année de base 2003), si le coût du panier est 8$ en 2003 et 14$ en 2004, l'IPC de 2004 est :", opts:["100","140","175","200"], correct:2},
+    {q:"Le taux d'inflation se calcule à partir de l'IPC par la formule :", opts:["π = (IPC_t – IPC_t-1) / IPC_t-1 × 100","π = IPC_t / IPC_t-1","π = IPC_t – IPC_t-1","π = IPC_t × IPC_t-1"], correct:0},
+    {q:"Dans l'exercice du cours, avec IPC2003=100 et IPC2004=175, le taux d'inflation de 2004 est de :", opts:["43%","75%","100%","175%"], correct:1},
+    {q:"Le panier de biens et services de l'IPC canadien mentionné dans le cours comprend environ :", opts:["100 biens et services classés en 3 catégories","300 biens et services classés en 5 catégories","600 biens et services classés en 8 catégories","1000 biens et services classés en 10 catégories"], correct:2},
+    {q:"Parmi les problèmes de mesure du coût de la vie évoqués dans le cours figurent :", opts:["le biais de substitution et les changements de qualité","l'absence totale de biais","le fait que l'IPC est toujours parfaitement exact","l'impossibilité de calculer un IPC"], correct:0}
+  ]
+},
+{
+  title: "G. Le modèle keynésien : demande effective, multiplicateur, accélérateur et chômage",
+  questions: [
+    {q:"La théorie keynésienne apparaît en 1935-1936 avec la publication de :", opts:["« Le Capital » de Karl Marx","« Théorie générale de l'emploi, de l'intérêt et de la monnaie » de J.M. Keynes","« La Richesse des Nations » d'Adam Smith","« Principes d'économie politique » de Ricardo"], correct:1},
+    {q:"Dans le modèle simple keynésien, l'investissement est considéré comme :", opts:["une variable endogène dépendant du revenu","une variable exogène (I = I0)","toujours nul","égal à l'épargne des ménages uniquement en longue période"], correct:1},
+    {q:"Le principe de la demande effective correspond à :", opts:["la demande d'équilibre, à l'intersection de l'offre et de la demande globales, qui détermine l'offre des producteurs","une demande purement théorique sans effet réel","la demande des seuls ménages","la demande des seules administrations publiques"], correct:0},
+    {q:"Selon la loi psychologique fondamentale de Keynes, quand le revenu augmente, la consommation :", opts:["augmente dans une proportion plus grande que le revenu","augmente, mais dans une proportion moindre que l'augmentation du revenu","diminue systématiquement","reste rigoureusement constante"], correct:1},
+    {q:"La propension marginale à consommer (c) est définie par :", opts:["c = C / Y","c = dC/dY","c = Y / C","c = 1 / C"], correct:1},
+    {q:"La propension marginale à consommer est toujours :", opts:["supérieure à la propension moyenne à consommer","égale à la propension moyenne à consommer","inférieure à la propension moyenne à consommer","égale à 1"], correct:2},
+    {q:"Dans le cas linéaire C = a + bY, le coefficient b représente :", opts:["la propension moyenne à consommer","la propension marginale à consommer","le revenu disponible","le multiplicateur"], correct:1},
+    {q:"La propension marginale à épargner (s) vérifie la relation :", opts:["s = 1 + c","s = 1 – c","s = c – 1","s = c"], correct:1},
+    {q:"Le multiplicateur keynésien simple est défini par :", opts:["k = 1 / (1 – c) = 1/s","k = 1 – c","k = c / s","k = s / c"], correct:0},
+    {q:"Dans l'exercice du multiplicateur (investissement initial de 100 KDH, propension marginale à épargner = 20%), le revenu final augmente de :", opts:["100 KDH","300 KDH","500 KDH","1000 KDH"], correct:2},
+    {q:"L'investissement, selon le principe de l'accélérateur simple, est proportionnel :", opts:["au niveau absolu du PIB","au changement du niveau du produit (ΔY)","au taux d'intérêt uniquement","au taux d'inflation"], correct:1},
+    {q:"L'accélérateur simple présente notamment la limite suivante :", opts:["il fonctionne parfaitement même en cas de capacité de production excédentaire","il ne fonctionne pas si la capacité de production est excédentaire","il ignore totalement le niveau du produit","il est indépendant du stock de capital"], correct:1},
+    {q:"L'investissement est généralement présenté comme une fonction :", opts:["croissante du taux d'intérêt","décroissante du taux d'intérêt","indépendante du taux d'intérêt","égale au taux d'intérêt"], correct:1},
+    {q:"Selon Keynes, le chômage involontaire se caractérise par le fait que :", opts:["les travailleurs refusent de travailler au salaire proposé","malgré une hausse du prix des biens de consommation par rapport aux salaires nominaux, l'offre et la demande de main-d'œuvre s'établissent au-dessus du niveau d'emploi antérieur","il n'existe aucune forme de chômage dans le modèle classique","le chômage résulte uniquement de la lenteur administrative"], correct:1},
+    {q:"Selon Keynes, une baisse généralisée des salaires nominaux pour lutter contre le chômage aurait pour effet principal :", opts:["de réduire durablement les salaires réels et de résorber le chômage","de causer une grande instabilité des prix sans forcément réduire les salaires réels","d'augmenter automatiquement l'investissement","de stabiliser immédiatement l'économie sans effet secondaire"], correct:1}
+  ]
+}
+];
+
+const container = document.getElementById('quizContainer');
+let qCounter = 0;
+
+DATA.forEach((section) => {
+  const sec = document.createElement('section');
+  sec.className = 'chap';
+  const h2 = document.createElement('h2');
+  h2.textContent = section.title;
+  sec.appendChild(h2);
+
+  section.questions.forEach((item) => {
+    qCounter++;
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.dataset.correct = item.correct;
+
+    const qTitle = document.createElement('div');
+    qTitle.className = 'qtitle';
+    qTitle.innerHTML = `<span class="qnum">Question ${qCounter}.</span>${item.q}`;
+    qDiv.appendChild(qTitle);
+
+    const letters = ['A','B','C','D'];
+    item.opts.forEach((optText, oIdx) => {
+      const opt = document.createElement('div');
+      opt.className = 'opt';
+      opt.dataset.index = oIdx;
+      opt.innerHTML = `<div class="box"></div><div>${letters[oIdx]}) ${optText}</div>`;
+      opt.addEventListener('click', () => {
+        if (qDiv.classList.contains('validated')) return;
+        qDiv.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+      qDiv.appendChild(opt);
+    });
+
+    sec.appendChild(qDiv);
+  });
+
+  container.appendChild(sec);
+});
+
+document.getElementById('validateBtn').addEventListener('click', () => {
+  const questions = document.querySelectorAll('.question');
+  let correctCount = 0;
+  questions.forEach(qDiv => {
+    qDiv.classList.add('validated');
+    const correctIdx = parseInt(qDiv.dataset.correct, 10);
+    const opts = qDiv.querySelectorAll('.opt');
+    let selectedIdx = -1;
+    opts.forEach(o => { if (o.classList.contains('selected')) selectedIdx = parseInt(o.dataset.index,10); });
+    opts.forEach((o, idx) => {
+      o.classList.remove('correct','incorrect','reveal');
+      if (idx === selectedIdx && idx === correctIdx) { o.classList.add('correct'); }
+      else if (idx === selectedIdx && idx !== correctIdx) { o.classList.add('incorrect'); }
+      else if (idx === correctIdx) { o.classList.add('reveal'); }
+    });
+    if (selectedIdx === correctIdx) correctCount++;
+  });
+  document.getElementById('scoreDisplay').textContent = `Note : ${correctCount} / ${questions.length} réponses`;
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('.question').forEach(qDiv => {
+    qDiv.classList.remove('validated');
+    qDiv.querySelectorAll('.opt').forEach(o => o.classList.remove('selected','correct','incorrect','reveal'));
+  });
+  document.getElementById('scoreDisplay').textContent = `Note : 0 / ${document.querySelectorAll('.question').length} réponses`;
+});
+
+document.getElementById('scoreDisplay').textContent = `Note : 0 / ${qCounter} réponses`;
+</script>
+</body>
+</html>
